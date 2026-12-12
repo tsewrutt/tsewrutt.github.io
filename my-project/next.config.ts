@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  /* config options here */
-  // output: "export", // Enables static export
+const config: NextConfig = {
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true },
+  devIndicators: { buildActivity: false, appIsrStatus: false },
 };
-
-export default nextConfig;
+export default config;

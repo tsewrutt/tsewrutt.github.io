@@ -1,0 +1,78 @@
+.photography{padding:clamp(92px,12vh,142px) 0 48px;overflow:hidden}
+.frameInfo,.photoTools,.photoTools button,.photoTools div{display:flex;align-items:center}
+.photoHead{display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:6px;padding-bottom:26px}
+.photoHead p{grid-column:1/-1;color:var(--muted);font-size:clamp(14px,1.2vw,16px)}
+.photoHead .photoTools{grid-area:1/2}
+.photoHead h1{margin:0;font-size:clamp(30px,3vw,46px)}
+.photoTools{gap:14px}
+.dismiss,.frameInfo button,.photoTools div,.photoTools>button{border-radius:32px;border:1px solid var(--border-color);background:var(--card)}
+.photoTools div{padding:4px}
+.photoTools button[aria-pressed]{border:0;border-radius:20px;gap:8px;padding:8px 16px;font-size:14px}
+.photoTools button[aria-pressed=true]{background:var(--accent);color:var(--background)}
+.photoTools svg{width:17px;height:17px}
+.frameInfo button,.lightbox .dismiss,.photoTools>button{padding:0;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.stage{--height:min(53svh,620px);--width:min(64vw,var(--height) * var(--ratio));--wing:min(26vw,420px);position:relative;height:min(var(--height),64vw/var(--ratio));display:grid;place-items:center;isolation:isolate;transition:height .55s}
+.stage,.zoomArea{user-select:none;touch-action:pan-y pinch-zoom}
+.wash{inset:-6% 12%;background-size:cover;filter:blur(85px);opacity:.32;animation:develop .65s}
+.frame,.wash{position:absolute}
+.frame{width:var(--wing);height:100%;overflow:hidden;border-radius:15px;--offset:calc(var(--width)/2 + var(--wing) * (var(--depth) - .5) + 22px);transform:translateX(calc(var(--drag) + var(--side) * var(--offset))) perspective(1100px) rotateY(calc(var(--side) * -27deg)) scale(calc(1 - var(--depth) * .14));filter:brightness(calc(1 - var(--depth) * .33));transition:all .58s cubic-bezier(.22,.76,.24,1);background:#080c12}
+.frame[tabindex="0"]{width:var(--width);box-shadow:0 14px 44px #0005;cursor:zoom-in}
+.frame:not([tabindex="0"]):hover{filter:brightness(.95)}
+.film img,.frame img{object-fit:cover;pointer-events:none}
+.frame svg{position:absolute;right:14px;bottom:14px;color:#fff;background:#05101b99;padding:10px;border-radius:50%;width:40px;height:40px}
+.frameInfo{justify-content:space-between;width:min(88%,680px);margin:22px auto;text-align:center;gap:14px}
+.frameInfo button{flex:none}
+.frameInfo button:hover,.photoTools>button:hover{border-color:var(--accent)}
+.frameInfo svg{width:20px}
+.frameInfo>div{animation:rise .45s}
+.photography .frameInfo>div{flex:1;max-width:460px;text-align:left}
+.frameInfo span{font:13px monospace;color:var(--accent);letter-spacing:.1em}
+.frameInfo b{color:var(--muted);font-weight:400}
+.frameInfo p{margin-top:5px;font-weight:500}
+.photoLocation{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:13px;color:var(--muted)}
+.photoLocation svg{flex:none;width:14px;height:14px;color:var(--accent)}
+.photoGrid .photoLocation{color:#e2edf7;--accent:#41e4fa}
+.film{position:relative;display:flex;gap:7px;overflow:auto;scrollbar-width:none;padding:7px}
+.film button{position:relative;flex:1 0 40px;height:54px;opacity:.52;border-radius:5px;transition:opacity .3s,transform .3s}
+.film img{border-radius:inherit}
+.film button:hover,.film button[aria-current=true]{opacity:1;transform:translateY(-3px)}
+.film button[aria-current=true]{outline:2px solid var(--accent);outline-offset:2px}
+.photoGrid{column-count:3;column-gap:16px}
+.photoGrid button{display:block;width:100%;position:relative;overflow:hidden;border-radius:12px;margin-bottom:16px;break-inside:avoid;animation:rise .48s backwards}
+.photoGrid img{width:100%;transition:transform .65s}
+.photoGrid span{position:absolute;inset:auto 0 0;text-align:left;color:#fff;padding:52px 16px 16px;background:linear-gradient(transparent,#000c);opacity:0;transition:opacity .3s;font-size:14px}
+.photoGrid button:is(:hover,:focus-visible) span{opacity:1}
+.photoGrid button:hover img{transform:scale(1.065)}
+.lightbox{width:100%;height:100dvh;max-height:none;max-width:none;border:0;border-radius:0;background:#020409eb;color:#fff;--accent:#41e4fa;--muted:#b7c4d3;--card:#0d141f;--border-color:#22303e}
+.lightbox[open]{display:flex;flex-direction:column;animation:develop .35s}
+.dismiss{position:absolute;z-index:1;top:14px;right:16px}
+.zoomArea{display:grid;place-items:center;flex:1;min-height:0;overflow:hidden;grid-template-rows:100%}
+.zoomArea button{background:none;border:none;padding:0;max-height:100%;height:100%;cursor:zoom-in;transition:transform .35s;animation:develop .35s}
+.zoomArea img{object-fit:contain;height:100%;pointer-events:none}
+.zoomArea .zoomed{transform:scale(2.3);cursor:zoom-out}
+@keyframes rise{0%{opacity:0;transform:translateY(18px)}
+}
+@keyframes develop{0%{opacity:0}
+}
+
+@media(max-width:760px){.stage{--height:min(52svh,115vw);--width:min(78vw,var(--height) * var(--ratio));--wing:35vw;height:min(var(--height),78vw/var(--ratio))}
+.frame{--offset:calc(var(--width)/2 + var(--wing) * (var(--depth) - .5) + 7px);border-radius:9px}
+.photoGrid span{padding:28px 8px 8px;font-size:12px}
+.photoGrid .photoLocation{font-size:11px}
+.photoGrid{column-count:2;column-gap:9px}
+.photoGrid button{margin-bottom:9px;border-radius:7px}
+.photoTools{gap:6px}
+.photoTools button[aria-pressed]{padding:8px 10px;font-size:12px;gap:5px}
+.photoTools>button{width:40px;height:40px}
+.frameInfo{font-size:14px;min-height:84px;gap:8px;margin:16px auto}
+.film button{flex-basis:44px}
+}
+
+@media(max-width:370px){.photoTools button[aria-pressed] svg{display:none}
+}
+
+@media(prefers-reduced-motion:no-preference){.film{scroll-behavior:smooth}
+}
+
+@media(prefers-reduced-motion:reduce){.photography *{animation:none!important;transition:none!important}
+}
